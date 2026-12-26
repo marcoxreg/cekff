@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GelchoCek | Cek Akun Free Fire</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif;margin:0}
+body{background:#08090d;color:#fff;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 50% -50px,#ff7a0033,transparent);pointer-events:none}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:#08090dcc;border-bottom:1px solid #ffffff14;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:21px;color:#fff;text-decoration:none;cursor:pointer;display:inline-block;animation:namaGerak 2.2s ease-in-out infinite}
+.logo span{color:#ff7a00;animation:cekNyala 2.2s ease-in-out infinite}
+@keyframes namaGerak{0%,100%{transform:translateY(0) scale(1);text-shadow:0 0 0 transparent}50%{transform:translateY(-3px) scale(1.04);text-shadow:0 6px 22px #ff7a0088}}
+@keyframes cekNyala{0%,100%{color:#ff7a00;text-shadow:0 0 6px #ff7a0066}50%{color:#ffd400;text-shadow:0 0 18px #ffd400cc}}
+.badge{font-size:12px;color:#ffb066;border:1px solid #ff7a0055;background:#ff7a0015;padding:7px 11px;border-radius:99px;font-weight:700;display:flex;gap:7px;align-items:center}
+.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;box-shadow:0 0 10px #22c55e}
+.bannerSticky{position:fixed;top:57px;left:0;right:0;z-index:19;display:block;width:100%;background:#08090d;border-bottom:1px solid #ffffff14;cursor:pointer;transform:translateY(-130%);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
+.bannerSticky.muncul{transform:translateY(0);opacity:1;pointer-events:auto}
+.bannerSticky img{width:100%;height:64px;object-fit:contain;display:block}
+.wrap{max-width:760px;margin:auto;padding:34px 18px 40px;position:relative}
+.bannerCek{display:block;width:100%;border-radius:0;overflow:hidden;margin-bottom:26px;background:transparent;border:0;cursor:pointer}
+.bannerCek img{width:100%;height:auto;object-fit:contain;display:block}
+.hero{text-align:center}.hero small{color:#ff9a3d;font-weight:800;letter-spacing:2px}
+.hero h1{font-size:clamp(34px,8vw,56px);line-height:1.02;margin:12px 0}
+.hero h1 span{background:linear-gradient(90deg,#ffb066,#ff5a00);-webkit-background-clip:text;color:transparent}
+.hero p{color:#9ca3af;line-height:1.6}
+.card{background:linear-gradient(180deg,#171922,#11131a);border:1px solid #ffffff14;border-radius:24px;padding:22px;margin-top:20px;box-shadow:0 20px 50px #0008}
+label{font-size:13px;font-weight:800;color:#d1d5db}
+.search{display:flex;gap:10px;margin-top:10px}
+input{flex:1;min-width:0;background:#0b0c11;border:1px solid #ffffff1f;color:#fff;border-radius:15px;padding:16px;font-size:17px;outline:none}
+input:focus{border-color:#ff7a00;box-shadow:0 0 0 4px #ff7a0022}
+button{border:0;cursor:pointer;font-weight:800;border-radius:15px;padding:15px 20px;color:#fff;background:linear-gradient(135deg,#ff8a00,#ff4d00);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:disabled{opacity:.55}.alt{background:#ffffff10;border:1px solid #ffffff18}
+#status{text-align:center;color:#9ca3af;margin-top:14px;font-size:14px}
+.fitur{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.fitur div{background:#ffffff08;border:1px solid #ffffff10;border-radius:16px;padding:15px 8px;text-align:center;font-size:13px;color:#d1d5db}
+.fitur svg{width:24px;height:24px;color:#ff8a00;margin-bottom:6px}
+.banner{height:160px;position:relative;overflow:hidden;background:linear-gradient(120deg,#ff7a00,#7c1d00 55%,#171922)}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,#14161fdd)}
+.avaWrap{margin:-52px 0 0 20px;position:relative;z-index:2;width:104px}
+.avatar{width:104px;height:104px;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#ffb066,#ff4d00);display:grid;place-items:center;font-size:44px;font-weight:900;border:5px solid #14161f;box-shadow:0 16px 35px #000a;position:relative}
+.avatar img{width:100%;height:100%;object-fit:contain;display:block;background:#14161f}
+.lv{position:absolute;left:50%;transform:translateX(-50%);bottom:-11px;background:linear-gradient(135deg,#ffe600,#ffb300);color:#111;font-size:12px;font-weight:900;padding:4px 12px;border-radius:99px;white-space:nowrap;border:3px solid #14161f}
+.nickRow{display:flex;align-items:center;gap:9px;margin:22px 20px 3px}
+.nick{font-size:27px;font-weight:900;word-break:break-all}
+.pin{width:34px;height:34px;object-fit:contain;flex:none}
+.titleTxt{margin:0 20px;color:#ffb066;font-weight:800;font-size:14px}
+.bio{color:#9ca3af;margin:6px 20px 16px;word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 20px}
+.chip{background:#ffffff0d;border:1px solid #ffffff16;padding:8px 11px;border-radius:99px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.chip svg{width:15px;height:15px;color:#ffb066}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px}
+.stat{background:linear-gradient(180deg,#171922,#11131a);border:1px solid #ffffff14;border-radius:19px;padding:17px 8px;text-align:center}
+.stat svg{color:#ff8a00;margin-bottom:6px}
+.stat b{font-size:22px;color:#ffb066;display:block;word-break:break-all}.stat span{font-size:11px;color:#9ca3af;font-weight:800}
+.rankBadge{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rankBadge svg{width:58px;height:58px;fill:initial;stroke:none;filter:drop-shadow(0 6px 14px #000a)}
+.rankBadge b{font-size:16px;color:#fff}
+.chip .rankMini{width:22px;height:22px;fill:initial;stroke:none}
+.tabs{display:flex;gap:8px;overflow:auto;margin-top:20px}
+.tabs button{white-space:nowrap;background:#ffffff0d;border:1px solid #ffffff16;padding:12px 16px}
+.tabs button.aktif{background:linear-gradient(135deg,#ff8a00,#ff4d00)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:13px 0;border-bottom:1px solid #ffffff10;font-size:14px}
+.row span{color:#9ca3af;text-transform:capitalize}.row b{text-align:right;word-break:break-all}
+h2{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:9px}h2 svg{color:#ff8a00}
+pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:#86efac;max-height:420px;overflow:auto}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:11px}
+.item{background:#0b0c11;border:1px solid #ffffff14;border-radius:18px;padding:14px 10px;text-align:center}
+.item .ikon{width:100%;height:96px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#ff7a0026,#0b0c11);border:1px solid #ff7a0040;color:#ffb066;overflow:hidden;padding:8px;position:relative}
+.item .ikon svg{width:30px;height:30px;position:absolute}
+.item .ikon img{max-width:100%;max-height:100%;object-fit:contain;display:block;position:relative;z-index:2}
+.item small{display:block;color:#d1d5db;font-size:12px;font-weight:800;text-transform:uppercase;word-break:break-all;line-height:1.4}
+.skeleton{height:18px;border-radius:8px;background:linear-gradient(90deg,#ffffff0d,#ffffff22,#ffffff0d);background-size:200%;animation:s 1.2s infinite;margin:14px 0}
+@keyframes s{to{background-position:-200%}}
+footer{text-align:center;color:#9ca3af;font-size:13px;font-weight:700;padding:28px 16px}
+footer .kuning{color:#ffe600}
+#popup{position:fixed;inset:0;z-index:99;background:#000000b8;backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+#popup.tutup{animation:fadeOut .25s forwards}
+.popbox{width:100%;max-width:390px;background:linear-gradient(180deg,#1c1e28,#12141c);border:1px solid #ffffff1f;border-radius:26px;padding:30px 24px 24px;text-align:center;box-shadow:0 30px 80px #000;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(40px)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+.popikon{width:72px;height:72px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#ffd400,#ff9d00);color:#111;box-shadow:0 14px 35px #ffd40045;animation:goyang 1.6s ease-in-out infinite}
+.popikon svg{width:36px;height:36px}
+@keyframes goyang{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scale(1.06)}}
+.popbox h3{font-size:22px;margin-bottom:11px}.popbox p{color:#c7cbd6;line-height:1.65;font-size:15px}.popbox p b{color:#ffd400}
+.support{margin:18px 0;background:#ffffff08;border:1px dashed #ffd40055;border-radius:15px;padding:13px;font-size:13px;color:#9ca3af}
+.support b{display:block;color:#fff;font-size:16px;margin-top:3px}
+.orderTeks{margin:0 0 18px;line-height:1.7}.orderTeks b{color:#fff}
+.orderTeks a{color:#ffe600;font-weight:900;text-decoration:none}
+#paham{width:100%;background:linear-gradient(135deg,#ffe600,#ffc400);color:#111;font-size:17px;padding:16px;border-radius:16px}
+#gerbang{position:fixed;inset:0;z-index:98;background:#08090d;display:grid;place-items:center;padding:20px;text-align:center;overflow:auto}
+#gerbang:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -50px,#ff7a0033,transparent)}
+#gerbang>div{position:relative;width:100%;max-width:560px}
+.bannerAwal{display:block;width:100%;border-radius:0;overflow:hidden;margin-bottom:24px;background:transparent;border:0;cursor:pointer}
+.bannerAwal img{width:100%;height:auto;object-fit:contain;display:block}
+#gerbang h2{justify-content:center;font-size:34px;margin-bottom:10px}
+#gerbang h2 a{color:#fff;text-decoration:none;cursor:pointer;display:inline-block;animation:namaGerak 2.2s ease-in-out infinite}
+#gerbang h2 a span{animation:cekNyala 2.2s ease-in-out infinite}
+#gerbang p{color:#9ca3af;margin-bottom:24px;line-height:1.6}
+#tombolMulai{font-size:18px;padding:18px 34px;border-radius:17px;box-shadow:0 14px 35px #ff7a0045}
+.peringatan{margin-top:22px;background:#ffd40012;border:1px solid #ffd40055;border-radius:17px;padding:16px 18px;text-align:left;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.peringatan svg{width:26px;height:26px;color:#ffd400;margin-top:2px}
+.peringatan b{color:#ffd400;display:block;margin-bottom:5px;font-size:15px}
+.peringatan span{color:#d1d5db;font-size:14px;line-height:1.65;display:block}
+.developer{margin-top:16px;color:#9ca3af;font-size:13px;font-weight:700}
+.developer b{color:#ffb066}
+.spinner{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;border:6px solid #ffffff1a;border-top-color:#ff7a00;animation:putar .8s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+#loadingMulai{display:none}
+body.belumMulai nav,body.belumMulai .bannerSticky,body.belumMulai main,body.belumMulai footer{visibility:hidden}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr 1fr}.search{flex-direction:column}.items{grid-template-columns:1fr 1fr}.item .ikon{height:88px}}
+</style></head><body class="belumMulai">
+
+<audio id="audioPeringatan" src="https://files.catbox.moe/4gesai.mp3" preload="auto" playsinline></audio>
+
+<div id="popup"><div class="popbox">
+<div class="popikon" id="popIkon"></div>
+<h3>Pemberitahuan</h3>
+<p>Cek akun Free Fire ini <b>sepenuhnya gratis</b>, tidak perlu langganan.</p>
+<div class="support">Support by<b>Angelia &amp; Chokiz</b></div>
+<p class="orderTeks"><b>ORDER WEBSITE MURAH</b><br>
+<a href="https://www.gelchodev.my.id" target="_blank" rel="noopener">www.gelchodev.my.id</a></p>
+<button id="paham" onclick="tutupPopup()">Paham</button>
+</div></div>
+
+<div id="gerbang">
+  <div id="isiGerbang">
+    <a class="bannerAwal" href="https://www.gelchodev.my.id" target="_blank" rel="noopener"><img src="https://cdn.phototourl.com/anon/2026-12-25-29467a58-7108-49e5-aa2f-2981796aabb7.png" alt="Banner" onerror="this.remove()"></a>
+    <h2><a href="https://www.gelchodev.my.id" target="_blank" rel="noopener">Gelcho<span style="color:#ff7a00">Cek</span></a></h2>
+    <p>Cek akun Free Fire gratis, tanpa login.</p>
+    <button id="tombolMulai" onclick="mulai()">Cek Akun Sekarang</button>
+    <div class="peringatan" onclick="putarAudio()"><span id="ikonPeringatan"></span><div>
+      <b>Peringatan: Website Real</b>
+      <span>Kami tidak meminta data akun untuk mengecek akun anda. Abaikan jika website mengatasnamakan GelchoCek yang clone, dan abaikan jika disuruh mengisi data akun.</span>
+    </div></div>
+    <div class="developer">Developer <b>Angelia, Chokiz</b></div>
+  </div>
+  <div id="loadingMulai"><div class="spinner"></div><p>Memuat...</p></div>
+</div>
+
+<nav>
+<a class="logo" href="https://www.gelchodev.my.id" target="_blank" rel="noopener">Gelcho<span>Cek</span></a>
+<div class="badge"><span class="dot"></span>Server Online</div>
+</nav>
+<a class="bannerSticky" id="bannerSticky" href="https://www.gelchodev.my.id" target="_blank" rel="noopener"><img id="imgBannerSticky" src="https://cdn.phototourl.com/anon/2026-12-25-03efb19b-78d3-48c6-9fa1-de26aac14b48.png" alt="Banner"></a>
+
+<main class="wrap">
+<a class="bannerCek" href="https://www.gelchodev.my.id" target="_blank" rel="noopener"><img src="https://cdn.phototourl.com/anon/2026-12-25-03efb19b-78d3-48c6-9fa1-de26aac14b48.png" alt="Banner" onerror="this.remove()"></a>
+<section class="hero"><small>PLAYER CHECKER</small>
+<h1>Cek Akun<br><span>Free Fire</span></h1>
+<p>Lihat avatar, rank, guild, pet, dan item pajangan profil akun hanya dengan UID. Cepat, gratis, tanpa login.</p></section>
+
+<section class="card">
+<label>UID FREE FIRE</label>
+<div class="search"><input id="uid" type="number" inputmode="numeric" placeholder="Contoh: 123456789">
+<button id="btn" onclick="cek()"></button></div>
+<div id="status">Pastikan UID yang dimasukkan sudah benar.</div>
+<div class="fitur" id="fitur"></div>
+</section>
+<div id="hasil"></div>
+</main>
+
+<footer>© 2026 GelchoCek • <span class="kuning">Developer Angelia, chokiz</span></footer>
+
+<script>
+const I={
+ petir:'<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',
+ shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/>',
+ gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4 0-4-2.5S12 3 12 8zm0 0s4 0 4-2.5S12 3 12 8z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/>',
+ sword:'<path d="m14 4 6-2-2 6L8 18l-4-4L14 4z"/><path d="m5 15-2 6 6-2"/>',
+ heart:'<path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3z"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>',
+ home:'<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/>',
+ crown:'<path d="m3 8 4 4 5-7 5 7 4-4-1.5 10h-15L3 8z"/>',
+ paw:'<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="19" cy="10" r="2"/><path d="M12 11c3.5 0 6 2.7 6 5.5 0 2-1.6 3-3.5 2.5-1.6-.4-3.4-.4-5 0C7.6 19.5 6 18.5 6 16.5 6 13.7 8.5 11 12 11z"/>',
+ bag:'<path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/>',
+ box:'<path d="m12 3 9 5v8l-9 5-9-5V8l9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+ code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',
+ mega:'<path d="m3 11 14-6v14L3 13v-2z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5M20 9a4 4 0 0 1 0 6"/>',
+ image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 17 5-4 4 3 4-4 5 5"/>',
+ medal:'<circle cx="12" cy="14" r="5"/><path d="m9 10-3-7h4l2 4 2-4h4l-3 7"/>',
+ shirt:'<path d="M8 4 3 8l3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',
+ gun:'<path d="M3 8h15l3 3h-8l-1 5H8l1-5H3V8z"/><path d="M17 8V5h4"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',
+ warn:'<path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18.5v.5"/>'
+};
+const ikon=n=>`<svg viewBox="0 0 24 24">${I[n]||I.box}</svg>`;
+const $=id=>document.getElementById(id);
+$("popIkon").innerHTML=ikon('mega');
+$("ikonPeringatan").innerHTML=ikon('warn');
+$("btn").innerHTML=ikon('search')+"Cek Akun";
+$("fitur").innerHTML=`<div>${ikon('petir')}Proses Cepat</div><div>${ikon('shield')}Tanpa Login</div><div>${ikon('gift')}100% Gratis</div>`;
+localStorage.removeItem("ff");
+const audioPeringatan=$("audioPeringatan");
+function putarAudio(){try{audioPeringatan.muted=false;audioPeringatan.volume=1;
+ audioPeringatan.currentTime=0;
+ const janji=audioPeringatan.play();
+ if(janji)janji.catch(()=>setTimeout(()=>audioPeringatan.play().catch(()=>{}),350));
+}catch(e){}}
+let audioCtx=null;
+function nada(freq,mulai,durasi,volume,tipe){
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+mulai;
+ o.type=tipe;o.frequency.setValueAtTime(freq,t);
+ o.frequency.exponentialRampToValueAtTime(Math.max(freq*0.65,1),t+durasi);
+ g.gain.setValueAtTime(volume,t);g.gain.exponentialRampToValueAtTime(0.0001,t+durasi);
+ o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+durasi)}
+function bunyiKlik(){try{
+ if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==="suspended")audioCtx.resume();
+ nada(760,0,0.055,0.045,"triangle");
+}catch(e){}}
+document.addEventListener("click",e=>{
+ if(e.target.closest("#paham")||e.target.closest(".peringatan"))return;
+ bunyiKlik()},true);
+function tutupPopup(){putarAudio();
+ const p=$("popup");p.classList.add("tutup");setTimeout(()=>p.remove(),260)}
+function mulai(){audioPeringatan.pause();audioPeringatan.currentTime=0;
+ $("isiGerbang").style.display="none";$("loadingMulai").style.display="block";
+ setTimeout(()=>{$("gerbang").remove();document.body.classList.remove("belumMulai");cekBanner()},3000)}
+function cekBanner(){const b=$("bannerSticky");if(!b)return;
+ const y=window.scrollY||document.documentElement.scrollTop||0;
+ b.classList.toggle("muncul",y>120)}
+addEventListener("scroll",cekBanner,{passive:true});
+addEventListener("resize",cekBanner);
+const imgSticky=$("imgBannerSticky");
+if(imgSticky)imgSticky.onerror=function(){if(!this.dataset.coba){this.dataset.coba=1;
+ setTimeout(()=>{this.src="https://cdn.phototourl.com/anon/2026-12-25-03efb19b-78d3-48c6-9fa1-de26aac14b48.png?ulang="+Date.now()},800)}};
+
+const API="https://auraffxserverinfocheckerapi.onrender.com";
+const IMG=id=>`https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/${id}.png`;
+fetch(API+"/health").catch(()=>{});
+let P=null,tab="ringkasan";
+const esc=s=>String(s??"-").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=v=>v===null||v===undefined||v===""?"-":typeof v==="boolean"?(v?"Ya":"Tidak"):Array.isArray(v)?(v.join(", ")||"-"):typeof v==="object"?JSON.stringify(v):/^\d{10}$/.test(v)?new Date(v*1000).toLocaleString("id-ID"):v;
+const rows=o=>!o||typeof o!=="object"?"":Object.entries(o).filter(([,v])=>v!==null&&v!==""&&!(typeof v==="object"&&!Array.isArray(v)))
+ .map(([k,v])=>`<div class="row"><span>${esc(k.replaceAll("_"," "))}</span><b>${esc(fmt(v))}</b></div>`).join("");
+const card=(ic,t,o)=>rows(o)?`<section class="card"><h2>${ikon(ic)}${t}</h2>${rows(o)}</section>`:"";
+function cari(obj,regex){if(!obj||typeof obj!=="object")return null;
+ for(const[k,v]of Object.entries(obj))if(regex.test(k)&&v!==null&&v!==""&&typeof v!=="object")return v;
+ for(const v of Object.values(obj))if(v&&typeof v==="object"){const h=cari(v,regex);if(h!==null)return h}return null}
+const avatarOf=p=>cari(p,/^(avatar_id|avatarId|head_pic|headPic|avatar)$/i);
+const bannerOf=p=>cari(p,/^(banner_id|bannerId|banner)$/i);
+const pinOf=p=>cari(p,/^(badge_id|badge|pin_id|pinId|pin)$/i);
+const ROMAWI=["","I","II","III","IV","V","VI"];
+function namaDariKode(kode){kode=Number(kode);const nama={1:"Bronze",2:"Silver",3:"Gold",4:"Platinum",5:"Diamond",6:"Heroic"};
+ const t=Math.floor(kode/100),d=kode%100;if(!nama[t])return null;return nama[t]+(d&&t<=5?" "+(ROMAWI[d]||d):"")}
+function namaDariPoin(poin){poin=Number(poin);
+ const tabel=[[9000,"Elite Master"],[7100,"Master"],[4900,"Elite Heroic"],[3500,"Heroic"],[3350,"Diamond V"],[3200,"Diamond IV"],[3050,"Diamond III"],[2900,"Diamond II"],[2750,"Diamond I"],[2600,"Platinum V"],[2475,"Platinum IV"],[2350,"Platinum III"],[2225,"Platinum II"],[2100,"Platinum I"],[1975,"Gold IV"],[1850,"Gold III"],[1725,"Gold II"],[1600,"Gold I"],[1500,"Silver III"],[1400,"Silver II"],[1300,"Silver I"],[1200,"Bronze III"],[1100,"Bronze II"],[0,"Bronze I"]];
+ for(const[b,n]of tabel)if(poin>=b)return n;return"Bronze I"}
+function kodeKeNama(v){if(v===undefined||v===null||v==="")return null;
+ if(/[a-z]/i.test(String(v)))return String(v);const n=Number(v);
+ return n>=101&&n<=605?namaDariKode(n):null}
+function namaRank(o){if(!o||typeof o!=="object")return"-";
+ const poin=o.points??o.point??o.rp;
+ return kodeKeNama(o.current_rank)||kodeKeNama(o.tier)||(poin!==undefined&&poin!==null&&poin!==""?namaDariPoin(poin):"-")}
+function rankTertinggi(o){return o&&typeof o==="object"?(kodeKeNama(o.max_rank)||kodeKeNama(o.highest_rank)||"-"):"-"}
+function poinRank(o){return o&&typeof o==="object"?(o.points??o.point??o.rp??o.score??o.stars??o.star??"-"):"-"}
+function warnaRank(nama){const n=String(nama).toLowerCase();
+ if(n.includes("grandmaster"))return["#ffe600","#ff8a00","crown"];
+ if(n.includes("elite master"))return["#c084fc","#6d28d9","wing"];
+ if(n.includes("master"))return["#a855f7","#581c87","wing"];
+ if(n.includes("elite heroic"))return["#fb923c","#dc2626","wing"];
+ if(n.includes("heroic"))return["#f87171","#991b1b","wing"];
+ if(n.includes("diamond"))return["#7dd3fc","#0369a1","gem"];
+ if(n.includes("platinum"))return["#5eead4","#0f766e","gem"];
+ if(n.includes("gold"))return["#fde047","#b45309","star"];
+ if(n.includes("silver"))return["#e5e7eb","#6b7280","star"];
+ return["#fbbf24","#92400e","star"]}
+function gambarRank(nama,mini){const[terang,gelap,jenis]=warnaRank(nama),ukuran=mini?22:58;
+ const tengah=jenis==="crown"?'<path d="M17 30l4-9 5 6 6-8 6 8 5-6 4 9-2 8H19l-2-8z" fill="#ffffff"/>':
+ jenis==="gem"?'<path d="M32 16l11 10-11 16L21 26l11-10z" fill="#ffffff"/>':
+ jenis==="wing"?'<path d="M32 20c3 5 3 9 0 13-3-4-3-8 0-13z" fill="#ffffff"/><path d="M30 28C24 22 17 20 11 22c4 2 6 5 7 8-3 0-5 1-7 3 6 2 13 0 19-5zM34 28c6-6 13-8 19-6-4 2-6 5-7 8 3 0 5 1 7 3-6 2-13 0-19-5z" fill="#ffffff"/>':
+ '<path d="m32 17 4.2 8.6 9.5 1.3-6.9 6.6 1.7 9.4L32 38.4l-8.5 4.5 1.7-9.4-6.9-6.6 9.5-1.3L32 17z" fill="#ffffff"/>';
+ return `<svg class="${mini?"rankMini":""}" width="${ukuran}" height="${ukuran}" viewBox="0 0 64 64" style="fill:initial;stroke:none"><path d="M32 3l21 7v18c0 15-9 26-21 33C20 54 11 43 11 28V10l21-7z" fill="${gelap}"/><path d="M32 3l21 7v18c0 15-9 26-21 33V3z" fill="${terang}" opacity=".55"/><path d="M32 8l16 5.4V28c0 12-7 21-16 26.6C23 49 16 40 16 28V13.4L32 8z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.6"/>${tengah}</svg>`}
+const badgeRank=nama=>`<div class="rankBadge">${gambarRank(nama)}<b>${esc(nama)}</b></div>`;
+
+function labelItem(kunci,id){const k=String(kunci).toLowerCase();
+ if(/weaponskinshow|weapon.*show/.test(k))return["Weapon Pajangan","gun"];
+ if(/gamebag/.test(k))return["Game Bag","bag"];
+ if(/clothes/.test(k))return["Outfit","shirt"];
+ if(/avatar|head_pic|headpic/.test(k))return["Avatar","user"];
+ if(/banner/.test(k))return["Banner","image"];
+ if(/badge|pin/.test(k))return["Badge","medal"];
+ if(/title/.test(k))return["Title","crown"];
+ if(/pet/.test(k))return["Pet","paw"];
+ if(/weapon|gun/.test(k))return["Weapon Skin","gun"];
+ if(/emote/.test(k))return["Emote","spark"];
+ if(/skill/.test(k))return["Skill","spark"];
+ if(/hair/.test(k))return["Hair","shirt"];
+ if(/cloth|outfit|fashion|dress|top|pant|shoe/.test(k))return["Outfit","shirt"];
+ if(/bag|backpack/.test(k))return["Backpack","bag"];
+ if(/gloo/.test(k))return["Gloo Wall","shield"];
+ const a1=String(id)[0],a3=String(id).slice(0,3);
+ const peta={"902":["Avatar","user"],"901":["Banner","image"],"903":["Badge","medal"],"904":["Title","crown"],"905":["Gloo Wall","shield"],"906":["Backpack","bag"],"907":["Weapon Skin","gun"],"908":["Vehicle Skin","box"],"909":["Emote","spark"],"910":["Pet Skin","paw"],"911":["Pet Skin","paw"]};
+ if(peta[a3])return peta[a3];
+ if(a1==="2")return["Outfit","shirt"];if(a1==="1")return["Karakter","user"];
+ if(a1==="7")return["Bundle","shirt"];if(a1==="3"||a1==="4")return["Skill","spark"];
+ return[String(kunci).replaceAll("_"," ").replace(/\bid\b/gi,"").trim()||"Item","box"]}
+function ambilSemuaItem(p){const hasil=[],sudah=new Set();
+ const lewati=/uid|account_id|accountid|player_id|exp|likes|level|season|credit|created|create|last_login|lastlogin|login|time|date|region|gender|language|version|score|points|rank|tier|star|clan_id|clanid|guild_id|captain/i;
+ function tambah(id,kunci){id=String(id);if(sudah.has(id)||id===String(p._uid)||!/^\d{9}$/.test(id))return;
+  sudah.add(id);const[nama,ic]=labelItem(kunci||"",id);hasil.push({nama,id,ic})}
+ function sapu(obj,kunci){if(obj===null||obj===undefined)return;
+  if(Array.isArray(obj)){obj.forEach(v=>sapu(v,kunci));return}
+  if(typeof obj==="object"){for(const[k,v]of Object.entries(obj)){if(k==="_uid")continue;
+   const d=k.match(/\b\d{9}\b/g);if(d&&!lewati.test(k))d.forEach(id=>tambah(id,kunci||k));sapu(v,k)}return}
+  if(lewati.test(kunci||""))return;const d=String(obj).match(/\b\d{9}\b/g);if(d)d.forEach(id=>tambah(id,kunci))}
+ sapu(p,"");
+ const urutan=["Avatar","Banner","Badge","Title","Weapon Pajangan","Game Bag","Karakter","Pet","Pet Skin","Weapon Skin","Outfit","Bundle","Hair","Backpack","Gloo Wall","Vehicle Skin","Emote","Skill"];
+ hasil.sort((a,b)=>(urutan.indexOf(a.nama)===-1?99:urutan.indexOf(a.nama))-(urutan.indexOf(b.nama)===-1?99:urutan.indexOf(b.nama)));
+ return hasil}
+function itemCard(p){const items=ambilSemuaItem(p);if(!items.length)return"";
+ return `<section class="card"><h2>${ikon('bag')}Item Pajangan Profil <span style="color:#9ca3af;font-size:13px">(${items.length} item)</span></h2><div class="items">${items.map(i=>`<div class="item"><div class="ikon">${ikon(i.ic)}<img src="${IMG(i.id)}" loading="lazy" onerror="if(!this.dataset.coba){this.dataset.coba=1;this.src='https://raw.githubusercontent.com/ShahGCreator/icon/main/PNG/${i.id}.png'}else this.remove()"></div><small>${esc(i.nama)}</small></div>`).join("")}</div></section>`}
+
+async function cek(){const uid=String($("uid").value).trim(),btn=$("btn");
+ if(uid.length<5)return $("status").textContent="UID minimal 5 angka.";
+ btn.disabled=true;btn.textContent="Mengecek...";
+ $("status").textContent="Menghubungkan ke server Free Fire...";
+ $("hasil").innerHTML=`<section class="card"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></section>`;
+ try{const r=await fetch(`${API}/api/player?uid=${encodeURIComponent(uid)}`,{headers:{Accept:"application/json"}});
+  if(r.status===429)throw Error("Terlalu banyak permintaan, tunggu 3 detik.");
+  const d=await r.json();P=d.player||d.data||d;
+  if(!r.ok||d.success===false||!(P.nickname||P.name))throw Error("Akun tidak ditemukan. Periksa kembali UID.");
+  P._uid=P.uid||uid;
+  try{const r2=await fetch(`https://ffapi.siambhau.xyz/freefireinfo/bhau?uid=${encodeURIComponent(uid)}`);
+   if(r2.ok){const d2=await r2.json();P._pajangan=d2.data||d2}}catch(e){}
+  tab="ringkasan";render();$("status").textContent="Akun berhasil ditemukan.";
+ }catch(e){$("hasil").innerHTML="";$("status").textContent=e.message}
+ btn.disabled=false;btn.innerHTML=ikon('search')+"Cek Akun"}
+
+function render(){const p=P,nick=p.nickname||p.name,ava=avatarOf(p),ban=bannerOf(p),pin=pinOf(p);
+ const brRank=namaRank(p.battle_royale),csRank=namaRank(p.clash_squad);
+ const guildNama=p.guild?.name||p.clan?.name||cari(p,/^guild_name$|^clan_name$/i);
+ const titleNama=(typeof p.title==="string"&&/[a-z]/i.test(p.title))?p.title:null;
+ let isi="";
+ if(tab==="ringkasan")isi=itemCard(p)
+  +card("user","Informasi Profil",{uid:p._uid,nickname:nick,level:p.level,exp:p.exp,likes:p.likes,region:p.region_name||p.region,guild:guildNama,bio:p.signature||p.bio})
+  +card("gear","Informasi Akun",{season:p.season_id,credit_score:p.credit_score,gender:p.gender,bahasa:p.language,mode_favorit:p.mode_prefer,jam_aktif:p.time_active,dibuat:p.created_at||p.create_at,terakhir_login:p.last_login||p.last_login_at});
+ if(tab==="rank")isi=card("trophy","Battle Royale (BR Ranked)",{rank_sekarang:brRank,rank_tertinggi:rankTertinggi(p.battle_royale),poin_rp:poinRank(p.battle_royale)})
+  +card("sword","Clash Squad (CS Ranked)",{rank_sekarang:csRank,rank_tertinggi:rankTertinggi(p.clash_squad),bintang_poin:poinRank(p.clash_squad)});
+ if(tab==="guild")isi=card("home","Guild / Clan",p.guild||p.clan)+card("crown","Leader Guild",p.guild_leader||p.leader||p.captain)+card("paw","Pet",p.pet)+itemCard(p);
+ if(tab==="semua"){const s={...p};delete s._uid;delete s._pajangan;
+  isi=card("box","Semua Data",Object.fromEntries(Object.entries(s).filter(([,v])=>typeof v!=="object")))
+  +card("box","Field Mentah",p.all_fields||p.full_properties)
+  +`<section class="card"><h2>${ikon('code')}Raw JSON</h2><pre>${esc(JSON.stringify(p,null,2))}</pre></section>`}
+ if(!isi)isi=`<section class="card">Data bagian ini tidak tersedia dari server.</section>`;
+ $("hasil").innerHTML=`
+ <section class="card" style="padding:0;overflow:hidden">
+  <div class="banner">${ban?`<img src="${IMG(ban)}" onerror="this.remove()">`:""}</div>
+  <div class="avaWrap"><div class="avatar">${esc(nick.trim()[0]||"F")}${ava?`<img src="${IMG(ava)}" onerror="this.remove()" style="position:absolute;inset:0">`:""}</div><div class="lv">Lv. ${esc(fmt(p.level))}</div></div>
+  <div class="nickRow"><div class="nick">${esc(nick)}</div>${pin&&/^\d{6,}$/.test(String(pin))?`<img class="pin" src="${IMG(pin)}" onerror="this.remove()">`:""}</div>
+  ${titleNama?`<div class="titleTxt">${esc(titleNama)}</div>`:""}
+  ${guildNama?`<div class="titleTxt" style="color:#9ca3af">Guild: ${esc(guildNama)}</div>`:""}
+  <div class="bio">${esc(p.signature||p.bio||"Tidak ada bio")}</div>
+  <div class="chips">
+   <span class="chip">${ikon('user')}UID: <b>${esc(p._uid)}</b></span>
+   <span class="chip">${ikon('globe')}${esc(fmt(p.region_name||p.region))}</span>
+   <span class="chip">${ikon('heart')}${esc(fmt(p.likes))} Likes</span>
+   <span class="chip">${gambarRank(brRank,true)}BR: ${esc(brRank)}</span>
+   <span class="chip">${gambarRank(csRank,true)}CS: ${esc(csRank)}</span>
+  </div>
+  <div style="display:flex;gap:9px;padding:0 20px 20px">
+   <button class="alt" style="flex:1" onclick="salin('${esc(p._uid)}','UID')">${ikon('copy')}Salin UID</button>
+   <button class="alt" style="flex:1" onclick="salin('${esc(nick)}','Nickname')">${ikon('copy')}Salin Nickname</button>
+  </div>
+ </section>
+ <div class="grid">
+  <div class="stat">${ikon('star')}<b>${esc(fmt(p.level))}</b><span>LEVEL</span></div>
+  <div class="stat">${badgeRank(brRank)}<span>RANK BR</span></div>
+  <div class="stat">${badgeRank(csRank)}<span>RANK CS</span></div>
+ </div>
+ <div class="tabs">${[["ringkasan","user","Ringkasan"],["rank","trophy","Rank"],["guild","home","Guild & Pet"],["semua","box","Semua Data"]]
+  .map(([k,ic,t])=>`<button class="${tab===k?"aktif":""}" onclick="tab='${k}';render()">${ikon(ic)}${t}</button>`).join("")}</div>
+ ${isi}`}
+function salin(t,n){navigator.clipboard.writeText(t).then(()=>$("status").textContent=n+" berhasil disalin.")}
+$("uid").addEventListener("keydown",e=>{if(e.key==="Enter")cek()});
+</script></body></html>
